@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braga Estofados</title>
+<meta name="claude:search" content="Landing page de uma loja de sofás e estofados, em estilo minimalista e editorial. Mostra uma sala ilustrada com um sofá de veludo azul, as linhas de sofás, os tecidos, como funciona o pedido e um convite para chamar no WhatsApp. Lembra o site de uma marca de móveis autorais.">
+<meta name="description" content="Braga Estofados: sofás sob medida, retráteis e de canto, poltronas e reforma de estofados. Fale com a gente e monte o seu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a furniture maker's catalogue, lots of air
+   IDEA the printed lookbook of a sofa atelier: big room photo, swatch cards, a tidy order sheet
+   PICTURE an illustrated sunlit living room with one large curved velvet sofa
+   COLOUR pure white ground, linen #ebe4d8 fields, espresso ink, charcoal buttons from the brand, oak #9a6b3f accent, WhatsApp green only on the big contact button
+   TYPE Instrument Serif for titles + Inter Tight for text
+   LAYOUT title across the top, room full width beneath; phone stacks title, room, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15130f);
+--ink:light-dark(#1f1a15,#f1ebe1);
+--soft:light-dark(#6b6157,#b5aa9b);
+--linen:light-dark(#ebe4d8,#221e18);
+--line:light-dark(#ddd4c6,#36302700);
+--rule:light-dark(#e2dace,#332d25);
+--blue:light-dark(#9a6b3f,#d0a375);
+--btn:light-dark(#2b2a28,#3a3936);
+--wa:#1fae55;
+--wall:light-dark(#efe8dc,#2a2620);
+--wall2:light-dark(#e3d9c9,#211d18);
+--floor:light-dark(#d9c4a5,#3a3026);
+--floor2:light-dark(#c8ae8a,#2e261e);
+--sun:light-dark(#fff8ea,#4a4134)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,84px)}
+h2{font-size:clamp(34px,4vw,52px)}
+h3{font-size:26px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.linen{background:var(--linen)}
+.lede{font-size:17px;color:var(--soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.solid:hover{background:color-mix(in srgb,var(--btn) 85%,#000)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);line-height:1}
+.logo svg{width:44px;height:36px}
+.logo span{display:grid;font-family:"Inter Tight",Arial,sans-serif}
+.logo small{font-size:14px;font-weight:500;margin-left:2px}
+.logo strong{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.wa-big{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:88px;padding:18px 28px;border-radius:24px;background:var(--wa);color:#fff;text-decoration:none;font-size:clamp(20px,2.6vw,28px);font-weight:600;letter-spacing:-.01em;box-shadow:0 10px 30px -12px rgba(31,174,85,.7);transition:transform .2s,background .2s}
+.wa-big:hover{background:#189448;transform:translateY(-2px)}
+.wa-big:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa-big svg{width:40px;height:40px;flex:none}
+.wa-big small{display:block;font-size:15px;font-weight:400;opacity:.9}
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}
+.wa-float svg{width:34px;height:34px}
+.wa-float:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;font-size:15px;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:40px;padding:0 18px;color:#fff}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-top .side{display:grid;gap:24px;padding-bottom:8px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.room{margin-top:clamp(32px,4vw,56px);border-radius:28px 28px 0 0;overflow:hidden;aspect-ratio:16/7.2;background:var(--wall)}
+.room svg{width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.facts div{padding:22px 20px 0 0}
+.facts b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+/* lines */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{display:grid;gap:14px}
+.card .pic{background:var(--bg);border-radius:20px;aspect-ratio:4/3;display:grid;place-items:center;padding:12%}
+.linen .card .pic{background:var(--bg)}
+.card p{font-size:15px;color:var(--soft)}
+/* fabrics */
+.fab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chip{border-radius:18px;overflow:hidden;border:1px solid var(--rule);background:var(--bg)}
+.chip .t{aspect-ratio:1;position:relative}
+.chip div.l{padding:10px 14px 12px}
+.chip b{display:block;font-weight:500;font-size:15px}
+.chip span{font-size:13px;color:var(--soft)}
+.t.linho{background:repeating-linear-gradient(0deg,#d8ccb6 0 2px,#cfc1a8 2px 4px),#d6c9b2;background-blend-mode:multiply}
+.t.linho::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px)}
+.t.boucle{background:radial-gradient(circle at 30% 30%,#fbf8f2 0 3px,transparent 4px) 0 0/11px 11px,radial-gradient(circle at 70% 60%,#e7e0d3 0 3px,transparent 4px) 4px 5px/13px 13px,#f1ece3}
+.t.veludo{background:linear-gradient(135deg,#3a5a93,#22375f 60%,#2f4c80)}
+.t.suede{background:radial-gradient(120% 90% at 20% 10%,#b98f69,#8f6748)}
+.t.couro{background:linear-gradient(160deg,#5a3a26,#3b2618);}
+.t.couro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.18) 1px,transparent 1.5px) 0 0/6px 6px}
+.t.chenile{background:repeating-linear-gradient(45deg,#8b9476 0 3px,#7d8668 3px 6px)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);counter-reset:s}
+.steps li{list-style:none;padding:28px 28px 0 0;border-right:1px solid var(--rule);margin-right:28px}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps .n{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:40px;color:var(--blue);line-height:1;display:block;margin-bottom:16px}
+.steps h3{font-size:24px;margin-bottom:8px}
+.steps p{font-size:15px;color:var(--soft)}
+ol.steps{margin:0;padding:0}
+/* reforma */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ba figure{margin:0;background:var(--bg);border-radius:20px;padding:10% 8% 14px;display:grid;gap:12px}
+.ba figcaption{font-size:14px;color:var(--soft);text-align:center}
+.list{margin:24px 0 32px;padding:0;display:grid;gap:12px}
+.list li{list-style:none;display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translateY(-2px)}
+/* contact */
+.close{background:var(--btn);color:#fff}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.close h2{font-size:clamp(40px,5vw,68px)}
+.close .lede{color:rgba(255,255,255,.82)}
+.close .btn.solid{background:#fff;color:#1d1c1a;border-color:#fff}
+.close .btn.ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.close .btn.ghost:hover{background:#fff;color:#1d1c1a}
+.close .info{display:grid;gap:18px;border-left:1px solid rgba(255,255,255,.3);padding-left:32px}
+.close .info span{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.close .info b{font-weight:500;font-size:17px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sofa-rise{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sofa-rise{animation:none}html{scroll-behavior:auto}}
+@media(max-width:900px){
+.hero-top,.head,.fab,.split,.close .wrap{grid-template-columns:minmax(0,1fr)}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps li:nth-child(2){border-right:0;margin-right:0}
+.room{aspect-ratio:16/9}
+.close .info{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.3);padding-top:24px}}
+@media(max-width:600px){
+.links a:not(.btn){display:none}
+.room{aspect-ratio:4/3.4;border-radius:20px 20px 0 0}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr)}
+.steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.grid4{gap:14px}
+.ba{gap:10px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- ícone WhatsApp -->
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol>
+    <!-- sofá em silhueta para os cartões: largura variável via cópias -->
+    <symbol id="cushion" viewBox="0 0 100 60"><rect x="2" y="2" width="96" height="56" rx="22" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Braga Estofados, início"><svg viewBox="0 0 44 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2H42M12 2V12H42"/><path d="M7 10V22H42M12 16H42"/><path d="M2 14V34H42M7 22V28H42"/></svg><span><small>Braga</small><strong>Estofados</strong></span></a>
+    <div class="links">
+      <a href="#linhas">Sofás</a>
+      <a href="#tecidos">Tecidos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#reforma">Reforma</a>
+      <a class="btn solid js-wa" href="#contato"><svg><use href="#wa"/></svg>Orçamento</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="topo">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Sofás feitos à mão, na medida da sua sala.</h1>
+      <div class="side">
+        <p class="lede">Fábrica de estofados. Retráteis, de canto, orgânicos ou clássicos: você escolhe o formato, o tecido e a medida, e a gente produz aqui, peça por peça.</p>
+        <a class="wa-big js-wa" href="#contato"><svg><use href="#wa"/></svg><span>Pedir orçamento no WhatsApp<small>(17) 99668-2307</small></span></a>
+      </div>
+    </div>
+
+    <div class="room" role="img" aria-label="Ilustração de uma sala iluminada com um grande sofá curvo de veludo azul, mesa lateral e luminária">
+      <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wall)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--floor)"/><stop offset="1" stop-color="var(--floor2)"/></linearGradient>
+          <linearGradient id="sunL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sun)" stop-opacity=".95"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></linearGradient>
+          <linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfccc6"/><stop offset="1" stop-color="#aaa69f"/></linearGradient>
+          <linearGradient id="velSeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd9d3"/><stop offset="1" stop-color="#bdb9b2"/></linearGradient>
+          <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3afa8"/><stop offset=".5" stop-color="#d3d0ca"/><stop offset="1" stop-color="#a29e97"/></linearGradient>
+          <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48a5e"/><stop offset="1" stop-color="#8a6440"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- parede e piso -->
+        <rect width="1600" height="560" fill="url(#wall)"/>
+        <rect y="560" width="1600" height="160" fill="url(#floor)"/>
+        <rect y="556" width="1600" height="8" fill="var(--wall2)" opacity=".9"/>
+        <g opacity=".22" stroke="var(--floor2)" stroke-width="2">
+          <line x1="0" y1="600" x2="1600" y2="600"/><line x1="0" y1="650" x2="1600" y2="650"/><line x1="0" y1="705" x2="1600" y2="705"/>
+        </g>
+        <!-- luz da janela -->
+        <polygon points="160,60 470,60 640,560 300,560" fill="url(#sunL)" opacity=".7"/>
+        <polygon points="300,560 640,560 860,720 380,720" fill="var(--sun)" opacity=".28"/>
+        <!-- quadro -->
+        <g transform="translate(1040 120)">
+          <rect width="250" height="180" fill="#f7f2ea" stroke="#cbbfae" stroke-width="6"/>
+          <path d="M30 140 C80 60 120 130 160 80 S220 60 222 140 Z" fill="#c9b79c" opacity=".7"/>
+          <circle cx="175" cy="58" r="20" fill="#bdb9b2" opacity=".85"/>
+        </g>
+        <!-- luminária de arco -->
+        <path d="M1460 640 L1460 210 Q1460 120 1360 120 L1290 120" fill="none" stroke="#2a241e" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="1460" cy="642" rx="46" ry="10" fill="#2a241e"/>
+        <circle cx="1270" cy="190" r="120" fill="url(#glow)"/>
+        <path d="M1225 120 h90 l30 58 h-150 z" fill="#efe6d6" stroke="#2a241e" stroke-width="3"/>
+        <!-- tapete -->
+        <ellipse cx="780" cy="660" rx="560" ry="46" fill="#efe7da" opacity=".85"/>
+        <ellipse cx="780" cy="660" rx="520" ry="36" fill="none" stroke="#dacdb9" stroke-width="3"/>
+        <!-- sombra do sofá -->
+        <ellipse cx="760" cy="628" rx="470" ry="22" fill="#000" opacity=".16"/>
+
+        <g class="sofa-rise">
+          <!-- encosto curvo -->
+          <path d="M330 470 C330 330 420 300 560 300 L960 300 C1100 300 1190 330 1190 470 Z" fill="url(#vel)"/>
+          <path d="M360 330 C420 304 480 300 560 300 L960 300 C1040 300 1100 304 1160 330" fill="none" stroke="#efeeea" stroke-width="4" opacity=".55"/>
+          <!-- costuras verticais (canaletas) -->
+          <g stroke="#8f8b84" stroke-width="3" opacity=".45">
+            <path d="M560 306 v150"/><path d="M660 302 v154"/><path d="M760 300 v156"/><path d="M860 302 v154"/><path d="M960 306 v150"/>
+          </g>
+          <!-- braços arredondados -->
+          <path d="M270 470 C270 400 300 380 350 380 C400 380 420 410 420 460 L420 600 L270 600 Z" fill="url(#arm)"/>
+          <path d="M290 410 C305 388 330 382 352 382" fill="none" stroke="#f1f0ec" stroke-width="4" opacity=".6" stroke-linecap="round"/>
+          <path d="M1100 460 C1100 410 1120 380 1170 380 C1220 380 1250 400 1250 470 L1250 600 L1100 600 Z" fill="url(#arm)"/>
+          <path d="M1168 382 C1195 382 1220 390 1234 410" fill="none" stroke="#f1f0ec" stroke-width="4" opacity=".6" stroke-linecap="round"/>
+          <!-- assento: três almofadas -->
+          <g>
+            <rect x="410" y="452" width="236" height="96" rx="34" fill="url(#velSeat)"/>
+            <rect x="642" y="452" width="236" height="96" rx="34" fill="url(#velSeat)"/>
+            <rect x="874" y="452" width="236" height="96" rx="34" fill="url(#velSeat)"/>
+            <g fill="none" stroke="#f3f2ee" stroke-width="4" opacity=".55" stroke-linecap="round">
+              <path d="M440 458 h176"/><path d="M672 458 h176"/><path d="M904 458 h176"/>
+            </g>
+          </g>
+          <!-- base -->
+          <rect x="300" y="540" width="920" height="46" rx="18" fill="#bdb9b2"/>
+          <rect x="300" y="540" width="920" height="8" rx="4" fill="#000" opacity=".1"/>
+          <!-- moldura e pés palito de madeira -->
+          <rect x="310" y="582" width="900" height="14" rx="4" fill="url(#oak)"/>
+          <path d="M350 594 L366 594 L346 650 L338 650 Z M1154 594 L1170 594 L1182 650 L1174 650 Z M520 594 L534 594 L528 636 L522 636 Z M990 594 L1004 594 L1000 636 L994 636 Z" fill="#9a6b3f"/>
+          <!-- almofadas soltas -->
+          <path d="M455 452 C450 400 470 372 520 376 C575 380 595 410 590 452 Z" fill="#efe9de"/>
+          <path d="M478 405 q14 -16 28 0 t28 0 t28 0 M474 425 q14 -16 28 0 t28 0 t28 0" fill="none" stroke="#c9c4bb" stroke-width="3"/>
+          <path d="M935 452 C930 404 955 380 1000 382 C1050 384 1072 412 1066 452 Z" fill="#f2efe9"/>
+          <path d="M952 410 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 M952 432 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12" fill="none" stroke="#bdb8ae" stroke-width="3"/>
+          <!-- manta -->
+          <path d="M1110 455 L1180 450 L1196 600 L1124 604 Z" fill="#e7dcc9" opacity=".95"/>
+          <g stroke="#cdbfa7" stroke-width="2"><path d="M1130 470 l10 128"/><path d="M1150 468 l10 132"/><path d="M1170 466 l10 134"/></g>
+        </g>
+
+        <!-- mesa lateral com vaso e planta -->
+        <g transform="translate(110 460)">
+          <ellipse cx="80" cy="168" rx="70" ry="9" fill="#000" opacity=".14"/>
+          <rect x="70" y="20" width="20" height="148" fill="#8a6440"/>
+          <ellipse cx="80" cy="20" rx="80" ry="16" fill="#b48a5e"/>
+          <ellipse cx="80" cy="16" rx="80" ry="14" fill="#c9a074"/>
+          <path d="M56 12 C52 -30 66 -50 80 -52 C94 -50 108 -30 104 12 Z" fill="#f4efe6" stroke="#d7cbb8" stroke-width="2"/>
+          <g fill="#6f8a5e">
+            <path d="M80 -50 C60 -110 40 -140 10 -150 C40 -120 56 -90 78 -50 Z"/>
+            <path d="M82 -50 C96 -120 120 -150 160 -160 C126 -130 104 -96 84 -50 Z"/>
+            <path d="M80 -52 C78 -110 86 -160 100 -190 C96 -150 90 -110 84 -52 Z" fill="#5b7650"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="facts">
+      <div><b>Sob medida</b><span>do tamanho da sua sala</span></div>
+      <div><b>Fábrica própria</b><span>sem intermediário</span></div>
+      <div><b>Dezenas de tecidos</b><span>linho, bouclé, veludo e mais</span></div>
+      <div><b>Reforma</b><span>seu sofá de volta, como novo</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band linen" id="linhas">
+  <div class="wrap">
+    <div class="head">
+      <h2>Linhas de sofás</h2>
+      <p class="lede">Cada modelo sai da nossa bancada no tamanho, profundidade e tecido que você escolher. Estes são os pontos de partida.</p>
+    </div>
+    <div class="grid4" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="tecidos">
+  <div class="wrap fab">
+    <div>
+      <h2>O tecido muda tudo.</h2>
+      <p class="lede" style="margin-top:20px">Do linho que respira ao bouclé macio das curvas orgânicas, passando pelo veludo que pega a luz. Também temos tecidos impermeáveis e fáceis de limpar, pra quem tem criança ou pet em casa.</p>
+      <p class="lede" style="margin-top:16px">Venha ver e tocar as amostras, ou peça fotos pelo WhatsApp.</p>
+    </div>
+    <div class="sw" id="sw"></div>
+  </div>
+</section>
+
+<section class="band linen" id="como">
+  <div class="wrap">
+    <div class="head">
+      <h2>Como funciona</h2>
+      <p class="lede">Do primeiro contato à entrega na sua sala, você acompanha cada etapa.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="reforma">
+  <div class="wrap split">
+    <div>
+      <h2>Reforma de estofados</h2>
+      <p class="lede" style="margin-top:20px">Aquele sofá que tem história, mas perdeu a forma? A gente refaz por dentro e por fora.</p>
+      <ul class="list">
+        <li>Troca de tecido e de espuma</li>
+        <li>Revisão de estrutura, molas e percintas</li>
+        <li>Poltronas, cadeiras, cabeceiras e puffs</li>
+      </ul>
+      <a class="btn solid js-wa" href="#contato"><svg><use href="#wa"/></svg>Mandar foto do meu sofá</a>
+    </div>
+    <div class="ba linen" style="padding:16px;border-radius:24px">
+      <figure>
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M30 70 C30 40 45 34 70 36 L130 38 C155 36 170 44 170 72 Z" fill="#a89a86"/>
+          <path d="M60 46 l10 10 M120 44 l-8 12 M95 40 l2 14" stroke="#7d7060" stroke-width="2.5"/>
+          <rect x="22" y="58" width="26" height="36" rx="10" fill="#9a8c78"/>
+          <rect x="152" y="60" width="26" height="34" rx="10" fill="#9a8c78"/>
+          <path d="M44 72 Q75 82 100 74 Q128 66 156 76 L156 90 L44 90 Z" fill="#b3a590"/>
+          <rect x="30" y="88" width="140" height="10" rx="4" fill="#8c7e6a"/>
+          <path d="M36 98 v8 M164 98 v8" stroke="#6b5a45" stroke-width="5"/>
+        </svg>
+        <figcaption>Antes</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M30 70 C30 38 48 30 75 30 L125 30 C152 30 170 38 170 70 Z" fill="#bdb9b2"/>
+          <path d="M44 38 C60 31 70 30 80 30 L120 30 C134 30 146 32 156 38" stroke="#f1f0ec" stroke-width="2" fill="none"/>
+          <rect x="20" y="54" width="28" height="40" rx="13" fill="#aaa69f"/>
+          <rect x="152" y="54" width="28" height="40" rx="13" fill="#aaa69f"/>
+          <rect x="46" y="64" width="54" height="24" rx="10" fill="#cfccc6"/>
+          <rect x="100" y="64" width="54" height="24" rx="10" fill="#cfccc6"/>
+          <rect x="30" y="86" width="140" height="12" rx="5" fill="#a29e97"/>
+          <path d="M36 98 v8 M164 98 v8" stroke="#b48a5e" stroke-width="5"/>
+        </svg>
+        <figcaption>Depois</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band close" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos desenhar o seu sofá?</h2>
+      <p class="lede" style="margin-top:20px">Mande a medida do espaço e uma foto da sala. A gente responde com sugestões de modelo, tecido e o orçamento.</p>
+      <a class="wa-big js-wa" href="#contato" style="margin-top:32px"><svg><use href="#wa"/></svg><span>Chamar no WhatsApp<small class="js-phone2">(17) 99668-2307</small></span></a>
+      <div class="cta" style="margin-top:16px">
+        <a class="btn ghost js-tel" href="tel:+5517996682307">Ligar agora</a>
+        <a class="btn ghost" href="https://www.facebook.com/bragaestofadosvotu/" target="_blank" rel="noopener">Ver no Facebook</a>
+      </div>
+    </div>
+    <div class="info">
+      <div><span>WhatsApp</span><b class="js-phone">(17) 99668-2307</b></div>
+      <div><span>Onde estamos</span><b class="js-addr">Votuporanga, SP</b></div>
+      <div><span>Atendimento</span><b class="js-hours">Segunda a sexta, 8h às 18h · Sábado, 8h às 12h</b></div>
+    </div>
+  </div>
+</section>
+
+<a class="wa-float js-wa" href="#contato" aria-label="Chamar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> Braga Estofados</span>
+    <span>Sofás sob medida e reforma de estofados</span>
+  </div>
+</footer>
+
+<script>
+{
+  // ===== Dados do negócio: troque aqui =====
+  const NEGOCIO = {
+    whatsapp: "5517996682307",          // só números: DDI 55 + DDD + número
+    telefone: "(17) 99668-2307",        // como aparece na tela
+    endereco: "Votuporanga, SP",
+    horario: "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+    facebook: "https://www.facebook.com/bragaestofadosvotu/",
+    mensagem: "Olá! Vi o site da Braga Estofados e quero um orçamento."
+  };
+
+  const linhas = [
+    {n:"Retrátil e reclinável", d:"Assento que avança e encosto que deita. O favorito pra sala de TV.", w:[1,1,1], ret:true},
+    {n:"De canto", d:"Em L, com ou sem chaise. Aproveita cada centímetro do ambiente.", w:[1,1], corner:true},
+    {n:"Orgânico", d:"Curvas suaves e bouclé. O sofá que vira o centro da sala.", w:[1], round:true},
+    {n:"Poltronas", d:"Pra cantinho de leitura, quarto ou pra completar o conjunto.", w:[1], chair:true}
+  ];
+  const tecidos = [
+    {c:"linho", n:"Linho", d:"Natural e fresco"},
+    {c:"boucle", n:"Bouclé", d:"Macio, textura de lã"},
+    {c:"veludo", n:"Veludo", d:"Brilho e toque suave"},
+    {c:"suede", n:"Suede", d:"Aveludado e resistente"},
+    {c:"chenile", n:"Chenille", d:"Encorpado e quente"},
+    {c:"couro", n:"Couro sintético", d:"Limpa com pano úmido"}
+  ];
+  const passos = [
+    {t:"Conversa", d:"Você manda a medida do espaço, fotos e o estilo que gosta."},
+    {t:"Projeto", d:"Definimos modelo, medidas, espuma e tecido, com orçamento fechado."},
+    {t:"Produção", d:"Estrutura, espuma e costura feitas na nossa fábrica."},
+    {t:"Entrega", d:"Levamos até a sua casa e deixamos o sofá no lugar."}
+  ];
+
+  const blue = "#bdb9b2", dark = "#a29e97", oak = "#b48a5e";
+  const pic = l => {
+    if (l.round) return `<svg viewBox="0 0 200 110"><path d="M20 80 C20 30 60 22 100 22 C140 22 180 30 180 80 Z" fill="#e9e1d4"/><path d="M14 78 C14 60 30 56 50 60 L150 60 C170 56 186 60 186 78 C186 96 170 98 150 98 L50 98 C30 98 14 96 14 78 Z" fill="#f2ece2" stroke="#d6cab6" stroke-width="2"/><path d="M40 98 v8 M160 98 v8" stroke="${oak}" stroke-width="5"/></svg>`;
+    if (l.chair) return `<svg viewBox="0 0 200 110"><path d="M60 70 C60 22 80 14 100 14 C120 14 140 22 140 70 Z" fill="#c99b7a"/><rect x="46" y="50" width="26" height="46" rx="13" fill="#b5876a"/><rect x="128" y="50" width="26" height="46" rx="13" fill="#b5876a"/><rect x="66" y="66" width="68" height="26" rx="11" fill="#d7ab8a"/><rect x="52" y="88" width="96" height="10" rx="4" fill="#a87b5e"/><path d="M60 98 l-4 10 M140 98 l4 10" stroke="${oak}" stroke-width="5"/></svg>`;
+    if (l.corner) return `<svg viewBox="0 0 200 110"><path d="M12 64 C12 40 22 36 40 36 L150 36 L150 64 Z" fill="${dark}"/><rect x="128" y="36" width="60" height="62" rx="14" fill="${blue}"/><rect x="134" y="44" width="48" height="48" rx="12" fill="#cfccc6"/><rect x="6" y="56" width="22" height="40" rx="10" fill="${dark}"/><rect x="26" y="62" width="52" height="26" rx="10" fill="#cfccc6"/><rect x="78" y="62" width="52" height="26" rx="10" fill="#cfccc6"/><rect x="10" y="88" width="178" height="10" rx="4" fill="${dark}"/><path d="M18 98 v8 M180 98 v8" stroke="${oak}" stroke-width="5"/></svg>`;
+    return `<svg viewBox="0 0 200 110"><path d="M18 66 C18 30 34 26 60 26 L140 26 C166 26 182 30 182 66 Z" fill="#8b7a66"/><path d="M66 28 v34 M100 26 v36 M134 28 v34" stroke="#6e5f4e" stroke-width="2"/><rect x="8" y="50" width="24" height="46" rx="11" fill="#7d6c59"/><rect x="168" y="50" width="24" height="46" rx="11" fill="#7d6c59"/><rect x="30" y="62" width="46" height="24" rx="9" fill="#a39079"/><rect x="77" y="62" width="46" height="24" rx="9" fill="#a39079"/><rect x="124" y="62" width="46" height="34" rx="9" fill="#a39079"/><path d="M124 92 h46" stroke="#8b7a66" stroke-width="2"/><rect x="12" y="86" width="112" height="10" rx="4" fill="#6e5f4e"/><path d="M20 96 v10 M182 96 v10" stroke="${oak}" stroke-width="5"/></svg>`;
+  };
+
+  document.getElementById("cards").innerHTML = linhas.map(l =>
+    `<article class="card"><div class="pic">${pic(l)}</div><h3>${l.n}</h3><p>${l.d}</p></article>`).join("");
+  document.getElementById("sw").innerHTML = tecidos.map(t =>
+    `<div class="chip"><div class="t ${t.c}"></div><div class="l"><b>${t.n}</b><span>${t.d}</span></div></div>`).join("");
+  document.getElementById("steps").innerHTML = passos.map((p, i) =>
+    `<li><span class="n">${i + 1}</span><h3>${p.t}</h3><p>${p.d}</p></li>`).join("");
+
+  // contato
+  const num = NEGOCIO.whatsapp.replace(/\D/g, "");
+  const link = num ? `https://wa.me/${num}?text=${encodeURIComponent(NEGOCIO.mensagem)}` : NEGOCIO.facebook;
+  for (const a of document.querySelectorAll(".js-wa")) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+  for (const s of document.querySelectorAll(".js-phone,.js-phone2")) s.textContent = NEGOCIO.telefone;
+  for (const a of document.querySelectorAll(".js-tel")) a.href = "tel:+" + (num || "");
+  document.querySelector(".js-addr").textContent = NEGOCIO.endereco;
+  document.querySelector(".js-hours").textContent = NEGOCIO.horario;
+  document.getElementById("ano").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
