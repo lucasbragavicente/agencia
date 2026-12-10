@@ -59,6 +59,11 @@ Abra **http://localhost:3000**. A primeira tela cria a sua conta (nome, e-mail, 
 
 ## Atualizações
 
+- **10/12/2026 · Piloto automático.**
+  - **Prospecção sem você do lado:** escolha nichos e cidades e o Garimpo busca sozinho, uma combinação por vez, só quando a fila está curta e dentro de um teto de buscas por dia.
+  - **Nota de 0 a 100 em cada lead:** pela IA ligada em Conexões (Gemini, Claude, ChatGPT…) ou por uma regra simples, de graça, que pesa site, nota e avaliações conforme o que você vende.
+  - **Primeira mensagem em rascunho:** sem link nem preço, só uma pergunta fácil. Você edita, aprova ou descarta. O que você aprova vai para uma fila e sai um por vez, pelas travas (intervalo, horário, limite do dia).
+  - **Roda com o servidor:** `npm run tudo`, `npm start` ou PM2. Na Vercel, um cron externo chama `POST /api/v1/piloto/ciclo`.
 - **03/12/2026 · v0.3: território, mira, prévias no ar e rastreamento.**
   - **Mapa de oportunidades:** toda busca fica guardada, com mapa de calor e o raio-x de quem ninguém abordou ainda.
   - **Garimpar ao redor:** clique num negócio no mapa, escolha 5, 10, 20 ou 50 km e os nichos (mesmo tipo, outros, mistura ou os seus), e o Garimpo varre a área.
@@ -93,6 +98,22 @@ Sistema de prospecção completo, aberto e grátis. Você baixa, sobe onde quise
 - **Skills dos agentes:** os manuais (SKILL.md) que o seu agente lê. Já vem com as 8 skills do [skill-prospeccao](https://github.com/matheusmongarde/skill-prospeccao) e importa qualquer repositório do GitHub.
 - **Cobranças:** link de pagamento por Mercado Pago, Stripe, Asaas ou Pix direto (QR com a sua chave). Pagou, o negócio fecha sozinho.
 - **API completa:** tudo que o painel faz, um agente (Claude Code, Codex, n8n…) faz por `/api/v1`.
+
+## Piloto automático
+
+1. **Operação → Piloto automático.** Escreva os nichos (barbearia, pet shop…) e as cidades.
+2. Ligue uma IA em **Conexões → IA** se quiser nota e texto sob medida (o Gemini é o mais barato). Sem IA, vale a regra simples e o modelo de abertura.
+3. Ligue o interruptor. A cada ciclo (30 min por padrão) o piloto:
+   - **busca** a próxima combinação nicho × cidade, só se a fila de aprovação estiver curta e sem passar do teto de buscas do dia;
+   - **dá nota** a cada lead novo que tem WhatsApp;
+   - **escreve a primeira mensagem** para quem passou da nota mínima e deixa em rascunho.
+4. Na mesma tela, **Aprovar (fila)**, **Enviar já**, **Descartar texto** ou **Fora do perfil**. A fila solta uma mensagem por vez, só quando as Travas deixam.
+
+O relógio roda dentro do próprio servidor: não precisa de agente, navegador aberto nem do Claude. Para desligar o relógio, use `PILOTO_RELOGIO=0`. Na Vercel (ou com n8n, cron-job.org, crontab), chame a cada 30 min:
+
+```bash
+curl -X POST https://SEU-ENDERECO/api/v1/piloto/ciclo -H "Authorization: Bearer gar_SUA_CHAVE"
+```
 
 ## Prévias no Cloudflare Pages
 

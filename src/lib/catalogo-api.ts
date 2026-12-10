@@ -18,6 +18,10 @@ export const ROTAS: RotaApi[] = [
   { area: "rastro", metodo: "POST", caminho: "/api/v1/rastro", faz: "Garimpar ao redor: com perto={lat,lng,raioKm} (1 a 100 km) busca o tipo em volta do ponto, em todas as fontes, e só devolve quem cai dentro do raio (limite até 40). cidade fica opcional; origem dá nome ao ponto na busca guardada. Rode uma vez por nicho para cobrir vários.", corpo: { tipo: "pet shop", perto: { lat: -22.8936, lng: -47.0525, raioKm: 10 }, origem: "Clínica Vida", limite: 20 } },
   { area: "rastro", metodo: "GET", caminho: "/api/v1/oportunidades", faz: "Memória de Oportunidades: todo lugar que alguma busca já trouxe (com fontes, quantas vezes apareceu e etapa na esteira) e o histórico de buscas. Filtros: ?cidade=…&busca={id}." },
   { area: "rastro", metodo: "DELETE", caminho: "/api/v1/oportunidades/buscas/{id}", faz: "Apaga uma busca da memória. Lugares achados só por ela vão junto; os que estão na esteira ficam." },
+  // Piloto automático
+  { area: "piloto", metodo: "GET", caminho: "/api/v1/piloto", faz: "Configuração e situação do Piloto automático: fila (rascunhos esperando + leads a avaliar), buscas de hoje, próximo ciclo e os últimos ciclos." },
+  { area: "piloto", metodo: "PUT", caminho: "/api/v1/piloto", faz: "Muda a configuração (só os campos mandados). ligado=true faz o servidor rodar sozinho a cada intervaloMin minutos.", corpo: { ligado: true, nichos: ["barbearia", "pet shop"], cidades: ["Campinas", "Sumaré"], semSite: true, porBusca: 10, filaMinima: 10, buscasPorDia: 6, intervaloMin: 30, avaliarPorCiclo: 5, notaMinima: 50, usarIa: true, abertura: "Oi, tudo bem? Falo com o pessoal da {{nome}}? …", modeloPreviaId: "" } },
+  { area: "piloto", metodo: "POST", caminho: "/api/v1/piloto/ciclo", faz: "Roda um ciclo agora: busca se a fila estiver curta, dá nota aos leads novos e deixa a primeira mensagem em rascunho (nada é enviado). Use num cron externo quando o servidor não fica ligado (Vercel). Aprove em GET/POST /api/v1/conversas/rascunhos." },
   // Modelos e prévias
   { area: "previas", metodo: "GET", caminho: "/api/v1/modelos", faz: "Lista os modelos de prévia e as variáveis de cada um." },
   { area: "previas", metodo: "POST", caminho: "/api/v1/modelos", faz: "Cria um modelo a partir de um HTML (use {{nome}}, {{cidade}}… ou passe trocas).", corpo: { nome: "Clínica clara", html: "<!doctype html>…{{nome}}…", trocas: [{ de: "Clínica Exemplo", para: "nome" }] } },
@@ -85,6 +89,7 @@ export const ROTAS: RotaApi[] = [
 export const AREAS: Record<string, string> = {
   negocios: "Esteira: cada negócio, a etapa e o histórico.",
   rastro: "Achar negócios no Google Maps.",
+  piloto: "Prospecção sozinha: busca, dá nota e deixa a primeira mensagem em rascunho para você aprovar.",
   previas: "Modelos (HTML) e prévias geradas para cada negócio.",
   conversas: "WhatsApp com travas: o único caminho de envio.",
   "lista-negra": "O que nunca pode sair num texto.",
