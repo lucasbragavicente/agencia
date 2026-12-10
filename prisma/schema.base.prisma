@@ -73,6 +73,9 @@ model Negocio {
   respostaAutomatica Boolean   @default(false)
   conversaPausada    Boolean   @default(false)
   contatadoEm        DateTime?
+  /// Nota do Piloto automático (0 a 100): quanto vale abordar. null = ainda não avaliado.
+  pontuacao          Int?
+  pontuacaoMotivo    String?
   criadoEm           DateTime  @default(now())
   atualizadoEm       DateTime  @updatedAt
   eventos            Evento[]
@@ -294,7 +297,7 @@ model MensagemAvulsa {
 /// Dinheiro em micro-dólar (US$ × 1.000.000), Int como o resto do banco.
 model Gasto {
   id            String   @id @default(cuid())
-  /// resposta | sugestao | ia_escreve | teste | transcricao | voz | clone | externo
+  /// resposta | sugestao | ia_escreve | teste | transcricao | voz | clone | externo | piloto
   tipo          String
   /// ia | transcricao | voz | externo
   grupo         String

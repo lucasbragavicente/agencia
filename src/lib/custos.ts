@@ -179,6 +179,7 @@ export const NOME_TIPO: Record<string, string> = {
   voz: "Voz (áudios enviados)",
   clone: "Clonar voz",
   externo: "Agentes externos",
+  piloto: "Piloto automático",
 };
 
 export async function resumoCustos(periodo: Periodo) {

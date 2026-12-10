@@ -28,6 +28,7 @@ export default async function LayoutPainel({ children }: { children: React.React
         { href: "/", nome: "Visão geral", icone: "visao" as const },
         { href: "/esteira", nome: "Esteira", icone: "esteira" as const },
         { href: "/rastro", nome: "Rastro", icone: "rastro" as const },
+        { href: "/piloto", nome: "Piloto automático", icone: "fluxo" as const },
         { href: "/oportunidades", nome: "Oportunidades", icone: "alvo" as const },
         { href: "/rastreamento", nome: "Rastreamento", icone: "cursor" as const },
         { href: "/conversas", nome: "Conversas", conta: naoLidas, icone: "conversas" as const },
